@@ -23,15 +23,15 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; background-color: #050505; color: #ffffff; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; background-color: #050505; color: #ffffff; }
     #bg-video { object-position: 80% center; }
     @media (min-width: 768px) { #bg-video { object-position: right center; } }
     @media (min-width: 1024px) { #bg-video { object-position: center center; } }
+    #site-nav { transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease; border-bottom: 1px solid transparent; }
     #mobile-menu { transform-origin: top; transition: opacity 0.25s ease, transform 0.25s ease; }
-    #mobile-menu.menu-hidden { opacity: 0; transform: scaleY(0.92); pointer-events: none; }
-    #mobile-menu.menu-open { opacity: 1; transform: scaleY(1); }
+    #mobile-menu.menu-hidden { opacity: 0; transform: scaleY(0.92); pointer-events: none; visibility: hidden; }
+    #mobile-menu.menu-open { opacity: 1; transform: scaleY(1); visibility: visible; }
     .glass-pill { transition: background 0.2s ease, border-color 0.2s ease; }
     .glass-pill:hover { background: rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.2); }
     .glass-card {
@@ -41,20 +41,22 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .glass-card:hover {
-      background: rgba(26, 26, 32, 0.65);
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(255, 255, 255, 0.03);
+    @media (hover: hover) {
+      .glass-card:hover {
+        background: rgba(26, 26, 32, 0.65);
+        border-color: rgba(255, 255, 255, 0.18);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(255, 255, 255, 0.03);
+      }
+      .btn-white:hover { transform: scale(1.03); box-shadow: 0 0 0 4px rgba(255,255,255,0.15); }
     }
     .glass-nav-fixed {
-      background: rgba(8, 8, 12, 0.7);
+      background: rgba(8, 8, 12, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
     .btn-white { transition: transform 0.15s ease, box-shadow 0.15s ease; cursor: pointer; }
-    .btn-white:hover { transform: scale(1.03); box-shadow: 0 0 0 4px rgba(255,255,255,0.15); }
     .email-input:focus { outline: none; }
     .email-form-wrap:focus-within { border-color: rgba(255,255,255,0.25); }
     .accent-gradient-text {
@@ -62,6 +64,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .hero-min-h { min-height: 100vh; min-height: 100svh; }
   </style>
 </head>
 <body class="bg-[#030712] text-white">
@@ -74,34 +77,66 @@
     <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/75 to-[#030712]/95 backdrop-blur-[2px]"></div>
   </div>
 
-  <!-- HERO SECTION -->
-  <section id="home" class="relative w-full min-h-screen overflow-hidden z-10 flex flex-col px-4 sm:px-10 lg:px-12 py-4 sm:py-8 justify-between">
+  <!-- RESPONSIVE NAVBAR -->
+  <nav id="site-nav" class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-end gap-4 relative">
+      <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm text-white/75 font-inter">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#education" class="hover:text-white transition-colors">Education</a>
+        <a href="#contact" class="glass-pill bg-white/10 text-white px-4 py-1.5 rounded-full border border-white/15 text-xs font-medium">Contact</a>
+      </div>
 
-      <div class="flex-1 sm:hidden"></div>
-      <div class="flex flex-col sm:flex-1 sm:flex-row sm:items-end pb-4 sm:pb-12 lg:pb-16 sm:mt-auto gap-4 sm:gap-0">
-        <div class="flex flex-col gap-3 sm:gap-4 flex-1">
-          <h1 class="font-askan text-white leading-[1.05] tracking-tight max-w-[700px]" style="font-size: clamp(2rem, 7vw, 5.5rem);">Hi, I'm<br />Nimisha Gupta</h1>
-          <p class="text-white/80 text-xs sm:text-sm md:text-base max-w-[520px] leading-relaxed font-inter font-light tracking-wide">Full Stack Developer &nbsp;|&nbsp; Data Scientist &nbsp;|&nbsp; CS Student</p>
-          <p class="text-white/70 text-xs sm:text-base md:text-lg max-w-[520px] leading-relaxed font-inter font-light">I'm a Computer Science Engineering student at UPES who enjoys building modern web applications, developing backend systems with FastAPI, and exploring machine learning. I love creating clean, responsive, and user-focused digital experiences.</p>
-          <div class="flex flex-wrap gap-3 mt-1 sm:mt-2">
-            <a href="#projects" class="bg-white text-gray-900 text-xs sm:text-sm font-inter font-medium px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full btn-white">View Projects</a>
-            <a href="resume.pdf" download class="glass-pill bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm font-inter font-medium px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full border border-white/10">Download Resume</a>
-          </div>
+      <button id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/15 flex items-center justify-center text-white flex-shrink-0">
+        <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-x" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="mobile-menu" class="menu-hidden md:hidden absolute top-full right-0 left-0 mt-3 rounded-2xl bg-[#0a0a0f]/95 backdrop-blur-xl border border-white/10 p-3 flex flex-col gap-1 text-sm font-inter shadow-2xl">
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors">About</a>
+        <a href="#experience" class="mobile-nav-link px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors">Projects</a>
+        <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors">Skills</a>
+        <a href="#education" class="mobile-nav-link px-4 py-3 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors">Education</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-white bg-white/10 hover:bg-white/15 border border-white/10 text-center font-medium mt-1 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative w-full hero-min-h overflow-hidden z-10 flex flex-col px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-10 sm:pb-14 lg:pb-16 justify-end">
+    <div class="w-full max-w-7xl mx-auto">
+      <div class="flex flex-col gap-3.5 sm:gap-5 max-w-[700px]">
+        <h1 class="font-askan text-white leading-[1.05] tracking-tight" style="font-size: clamp(2.35rem, 8vw, 5.5rem);">Hi, I'm<br />Nimisha Gupta</h1>
+        <p class="text-white/80 text-xs sm:text-sm md:text-base max-w-[560px] leading-relaxed font-inter font-light tracking-wide flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span>Full Stack Developer</span>
+          <span class="text-white/40">|</span>
+          <span>Data Scientist</span>
+          <span class="text-white/40">|</span>
+          <span>CS Student</span>
+        </p>
+        <p class="text-white/70 text-sm sm:text-base md:text-lg max-w-[560px] leading-relaxed font-inter font-light">I'm a Computer Science Engineering student at UPES who enjoys building modern web applications, developing backend systems with FastAPI, and exploring machine learning. I love creating clean, responsive, and user-focused digital experiences.</p>
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 mt-2">
+          <a href="#projects" class="bg-white text-gray-900 text-sm font-inter font-medium px-6 sm:px-7 py-3 sm:py-3.5 rounded-full btn-white text-center inline-flex items-center justify-center min-h-[44px]">View Projects</a>
+          <a href="resume.pdf" download class="glass-pill bg-black/30 backdrop-blur-md text-white text-sm font-inter font-medium px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-white/15 text-center inline-flex items-center justify-center min-h-[44px]">Download Resume</a>
         </div>
       </div>
+    </div>
   </section>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 space-y-24 sm:space-y-32">
+  <main class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 space-y-16 sm:space-y-24 lg:space-y-32">
 
     <!-- ABOUT ME SECTION -->
     <section id="about" class="scroll-mt-24">
-      <div class="flex items-center gap-3 mb-8">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
         <span class="h-px w-8 bg-white/30"></span>
-        <h2 class="font-askan text-2xl sm:text-4xl text-white tracking-wide">About Me</h2>
+        <h2 class="font-askan text-2xl sm:text-3xl lg:text-4xl text-white tracking-wide">About Me</h2>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-10 flex flex-col justify-between">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 lg:p-10 flex flex-col justify-between min-w-0">
           <div class="space-y-4">
             <h3 class="font-askan text-xl sm:text-2xl text-white">Full Stack Developer &amp; Data Scientist</h3>
             <p class="text-white/70 text-sm sm:text-base leading-relaxed font-inter font-light">
@@ -164,21 +199,21 @@
 
     <!-- EXPERIENCE SECTION -->
     <section id="experience" class="scroll-mt-24">
-      <div class="flex items-center gap-3 mb-8">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
         <span class="h-px w-8 bg-white/30"></span>
-        <h2 class="font-askan text-2xl sm:text-4xl text-white tracking-wide">Work Experience</h2>
+        <h2 class="font-askan text-2xl sm:text-3xl lg:text-4xl text-white tracking-wide">Work Experience</h2>
       </div>
 
-      <div class="space-y-6">
+      <div class="space-y-5 sm:space-y-6">
         <!-- Seagull Ventures Card -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-white/10 pb-4">
-            <div>
+        <div class="glass-card rounded-3xl p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-white/10 pb-4">
+            <div class="min-w-0">
               <span class="text-xs text-white/50 uppercase font-inter tracking-wider">On-site Internship</span>
-              <h3 class="text-xl sm:text-2xl font-medium text-white">Web Developer Intern</h3>
+              <h3 class="text-lg sm:text-2xl font-medium text-white">Web Developer Intern</h3>
               <p class="text-sm text-white/70 font-inter">Seagull Ventures Pvt. Ltd. &bull; Bhopal, India</p>
             </div>
-            <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10">May 2026 – July 2026</span>
+            <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap flex-shrink-0">May 2026 – July 2026</span>
           </div>
 
           <ul class="space-y-3 text-sm sm:text-base text-white/70 font-inter font-light">
@@ -206,14 +241,14 @@
         </div>
 
         <!-- Time Bank of India Card -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-white/10 pb-4">
-            <div>
+        <div class="glass-card rounded-3xl p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-white/10 pb-4">
+            <div class="min-w-0">
               <span class="text-xs text-white/50 uppercase font-inter tracking-wider">Social Internship</span>
-              <h3 class="text-xl sm:text-2xl font-medium text-white">Group Leader – Social Internship</h3>
+              <h3 class="text-lg sm:text-2xl font-medium text-white">Group Leader – Social Internship</h3>
               <p class="text-sm text-white/70 font-inter">Time Bank of India &bull; On-site</p>
             </div>
-            <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10">June 2025 – July 2025</span>
+            <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap flex-shrink-0">June 2025 – July 2025</span>
           </div>
 
           <ul class="space-y-3 text-sm sm:text-base text-white/70 font-inter font-light">
@@ -236,23 +271,23 @@
 
     <!-- PROJECTS SECTION -->
     <section id="projects" class="scroll-mt-24">
-      <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center justify-between mb-6 sm:mb-8">
         <div class="flex items-center gap-3">
           <span class="h-px w-8 bg-white/30"></span>
-          <h2 class="font-askan text-2xl sm:text-4xl text-white tracking-wide">Featured Projects</h2>
+          <h2 class="font-askan text-2xl sm:text-3xl lg:text-4xl text-white tracking-wide">Featured Projects</h2>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <!-- Project 1: Event Intelligence Platform -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Full-Stack Web App</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">API Integrated</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">API Integrated</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Event Intelligence Platform</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Developed a responsive web interface for an event branding platform that generates event mockups from backend-provided images.</li>
               <li>&bull; Implemented event preview, information display, and image download functionality.</li>
               <li>&bull; Designed a streamlined user workflow with intuitive navigation and a mobile-friendly UI.</li>
@@ -267,14 +302,14 @@
         </div>
 
         <!-- Project 2: Stock Price Forecasting Engine -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Deep Learning</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">LSTM AI</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">LSTM AI</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Stock Price Forecasting Engine</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Built an LSTM-based deep learning model to predict stock prices using historical market data.</li>
               <li>&bull; Performed data preprocessing, feature engineering, and visualization for higher accuracy.</li>
               <li>&bull; Evaluated model using regression metrics and visual comparison of predicted vs. actual prices.</li>
@@ -288,14 +323,14 @@
         </div>
 
         <!-- Project 3: Handwritten Digit Recognition -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Deep Learning / Full Stack</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">CNN + Flask</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">CNN + Flask</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Handwritten Digit Recognition</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Built a handwritten digit recognition application trained on the MNIST dataset to classify digits 0&ndash;9.</li>
               <li>&bull; Implemented a Convolutional Neural Network (CNN) using TensorFlow and Keras.</li>
               <li>&bull; Created a canvas-based interface allowing users to draw digits directly in the browser.</li>
@@ -312,14 +347,14 @@
         </div>
 
         <!-- Project 4: ML Algorithms from Scratch -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Machine Learning</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Core Fundamentals</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Core Fundamentals</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Machine Learning Algorithms from Scratch</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Implemented fundamental ML algorithms without relying on ready-made model implementations.</li>
               <li>&bull; Covers Linear Regression, Logistic Regression, and Support Vector Machine (SVM).</li>
               <li>&bull; Applied mathematical concepts and NumPy to understand how each algorithm works internally.</li>
@@ -333,14 +368,14 @@
         </div>
 
         <!-- Project 5: Comparative Analysis of K-Means Clustering -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Data Science &amp; Analytics</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Academic Notebook</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Academic Notebook</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Comparative Analysis of K-Means Clustering</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Investigates how different distance metrics affect K-Means clustering outcomes.</li>
               <li>&bull; Compares Euclidean, Manhattan, Minkowski, Cosine, Correlation, and Mahalanobis distance metrics.</li>
               <li>&bull; Evaluates cluster quality using the Elbow Method and Silhouette Scores with comparative visualisations.</li>
@@ -356,14 +391,14 @@
         </div>
 
         <!-- Project 6: NETSHIELD -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Cybersecurity</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Educational Simulator</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Educational Simulator</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">NETSHIELD &ndash; VPN vs Non-VPN Simulator</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Cybersecurity simulation platform demonstrating the difference between VPN and non-VPN communication (educational simulator, not an actual VPN service).</li>
               <li>&bull; Simulates communication between Alice and Bob while showing what an outside observer can see.</li>
               <li>&bull; Uses AES-256-GCM encryption to demonstrate confidentiality and tamper detection.</li>
@@ -378,14 +413,14 @@
         </div>
 
         <!-- Project 7: The Student Lifestyle Lab -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Data Science &amp; Analytics</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Academic Project</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Academic Project</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">The Student Lifestyle Lab</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Data analysis project investigating what actually affects students&rsquo; academic performance.</li>
               <li>&bull; Studies relationships between study hours, sleep duration, screen time, attendance, and examination scores.</li>
               <li>&bull; Identifies patterns and correlations in student behaviour through statistical analysis and visualisations.</li>
@@ -401,14 +436,14 @@
         </div>
 
         <!-- Project 8: Interia -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Web Development</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Live UI</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Live UI</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Interia Kitchen Studio Website</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Designed &amp; developed a responsive business website showcasing modular kitchen &amp; interior design services.</li>
               <li>&bull; Built a modern UI focused on user experience, visual hierarchy, and lead generation.</li>
               <li>&bull; Optimized website layout to present extensive content cleanly.</li>
@@ -422,14 +457,14 @@
         </div>
 
         <!-- Project 9: Vedic Clock -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Web Application</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Interactive</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Interactive</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">Vedic Clock</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Built a responsive web app that displays time based on the traditional Vedic time system.</li>
               <li>&bull; Implemented real-time clock updates and dynamic time calculations using JavaScript.</li>
               <li>&bull; Clean, mobile-friendly interface with focus on usability and performance.</li>
@@ -443,14 +478,14 @@
         </div>
 
         <!-- Project 10: My Period Companion -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between min-w-0">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="text-xs font-inter text-white/50 uppercase tracking-wider">Health Tech</span>
-              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter">Concept / Planned</span>
+              <span class="text-xs bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Concept / Planned</span>
             </div>
             <h3 class="text-xl font-medium text-white mb-3">My Period Companion</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-inter font-light mb-6">
+            <ul class="space-y-2 text-sm text-white/70 font-inter font-light mb-6">
               <li>&bull; Concept for a menstrual health tracking platform aimed at helping users understand cycle patterns.</li>
               <li>&bull; Explores incorporating a PCOS/PCOD-related survey to gather and structure relevant health information.</li>
             </ul>
@@ -466,73 +501,73 @@
 
     <!-- TECHNICAL SKILLS SECTION -->
     <section id="skills" class="scroll-mt-24">
-      <div class="flex items-center gap-3 mb-8">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
         <span class="h-px w-8 bg-white/30"></span>
-        <h2 class="font-askan text-2xl sm:text-4xl text-white tracking-wide">Technical Skills</h2>
+        <h2 class="font-askan text-2xl sm:text-3xl lg:text-4xl text-white tracking-wide">Technical Skills</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         <!-- Programming Languages -->
-        <div class="glass-card rounded-3xl p-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
           <h3 class="text-base font-medium text-white mb-4 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-white"></span>
             Programming Languages
           </h3>
           <div class="flex flex-wrap gap-2">
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Python</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">SQL</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">C</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Java</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">R</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">HTML</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">JavaScript</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">CSS</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Python</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">SQL</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">C</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Java</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">R</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">HTML</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">JavaScript</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">CSS</span>
           </div>
         </div>
 
         <!-- Frameworks & Libraries -->
-        <div class="glass-card rounded-3xl p-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
           <h3 class="text-base font-medium text-white mb-4 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-white"></span>
             Frameworks &amp; Libraries
           </h3>
           <div class="flex flex-wrap gap-2">
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">FastAPI</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">TensorFlow</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Scikit-learn</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Pandas</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">NumPy</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Matplotlib</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">FastAPI</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">TensorFlow</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Scikit-learn</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Pandas</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">NumPy</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Matplotlib</span>
           </div>
         </div>
 
         <!-- Databases & Tools -->
-        <div class="glass-card rounded-3xl p-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
           <h3 class="text-base font-medium text-white mb-4 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-white"></span>
             Databases &amp; Tools
           </h3>
           <div class="flex flex-wrap gap-2">
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">MySQL</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Git</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">GitHub</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">VS Code</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">PyCharm</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter">Jupyter Notebook</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">MySQL</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Git</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">GitHub</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">VS Code</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">PyCharm</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3 py-1.5 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Jupyter Notebook</span>
           </div>
         </div>
 
         <!-- Core Concepts -->
-        <div class="glass-card rounded-3xl p-6 md:col-span-2 lg:col-span-3">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 sm:col-span-2 lg:col-span-3">
           <h3 class="text-base font-medium text-white mb-4 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-white"></span>
             Core Engineering Concepts
           </h3>
           <div class="flex flex-wrap gap-2">
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter">Machine Learning</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter">Data Analysis</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter">REST APIs</span>
-            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter">Web Scraping</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Machine Learning</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Data Analysis</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">REST APIs</span>
+            <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter whitespace-nowrap flex-shrink-0">Web Scraping</span>
             <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter">Object-Oriented Programming (OOP)</span>
             <span class="glass-pill bg-black/40 text-white/90 text-xs px-3.5 py-2 rounded-full border border-white/10 font-inter">Data Structures &amp; Algorithms (DSA)</span>
           </div>
@@ -544,45 +579,45 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <!-- EDUCATION -->
       <section id="education" class="lg:col-span-7 scroll-mt-24">
-        <div class="flex items-center gap-3 mb-8">
+        <div class="flex items-center gap-3 mb-6 sm:mb-8">
           <span class="h-px w-8 bg-white/30"></span>
-          <h2 class="font-askan text-2xl sm:text-4xl text-white tracking-wide">Education</h2>
+          <h2 class="font-askan text-2xl sm:text-3xl lg:text-4xl text-white tracking-wide">Education</h2>
         </div>
-        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-8 space-y-6">
           <div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-white/10 pb-4">
-              <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-white/10 pb-4">
+              <div class="min-w-0">
                 <span class="text-xs text-white/50 uppercase font-inter tracking-wider">Bachelor Degree</span>
-                <h3 class="text-xl font-medium text-white mt-1">University of Petroleum &amp; Energy Studies (UPES)</h3>
+                <h3 class="text-lg sm:text-xl font-medium text-white mt-1">University of Petroleum &amp; Energy Studies (UPES)</h3>
                 <p class="text-sm text-white/70 font-inter">Dehradun, Uttarakhand</p>
               </div>
-              <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap">Aug 2024 – May 2028</span>
+              <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap flex-shrink-0">Aug 2024 – May 2028</span>
             </div>
-            <p class="text-base text-white/90 font-medium font-inter">Bachelor of Technology in Computer Science Engineering</p>
+            <p class="text-sm sm:text-base text-white/90 font-medium font-inter">Bachelor of Technology in Computer Science Engineering</p>
             <p class="text-sm text-white/60 font-inter font-light mt-2 leading-relaxed">
               Focusing on core computer science foundations, algorithm design, full stack web systems, data science, and modern artificial intelligence frameworks.
             </p>
           </div>
 
           <div class="pt-6 border-t border-white/10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
                 <span class="text-xs text-white/50 uppercase font-inter tracking-wider">Senior Secondary (Class XII)</span>
-                <h3 class="text-lg font-medium text-white mt-1">Sardar Patel Public School</h3>
+                <h3 class="text-base sm:text-lg font-medium text-white mt-1">Sardar Patel Public School</h3>
                 <p class="text-sm text-white/70 font-inter">Bhopal, Madhya Pradesh</p>
               </div>
-              <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap">2024</span>
+              <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap flex-shrink-0">2024</span>
             </div>
           </div>
 
           <div class="pt-6 border-t border-white/10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
                 <span class="text-xs text-white/50 uppercase font-inter tracking-wider">Secondary (Class X)</span>
-                <h3 class="text-lg font-medium text-white mt-1">Carmel Convent Sr. Sec. School</h3>
+                <h3 class="text-base sm:text-lg font-medium text-white mt-1">Carmel Convent Sr. Sec. School</h3>
                 <p class="text-sm text-white/70 font-inter">BHEL, Bhopal, Madhya Pradesh</p>
               </div>
-              <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap">2022</span>
+              <span class="glass-pill bg-white/5 px-4 py-1.5 rounded-full text-xs text-white/80 font-inter self-start sm:self-auto border border-white/10 whitespace-nowrap flex-shrink-0">2022</span>
             </div>
           </div>
         </div>
@@ -590,11 +625,11 @@
 
       <!-- CERTIFICATIONS -->
       <section id="certifications" class="lg:col-span-5 scroll-mt-24">
-        <div class="flex items-center gap-3 mb-8">
+        <div class="flex items-center gap-3 mb-6 sm:mb-8">
           <span class="h-px w-8 bg-white/30"></span>
-          <h2 class="font-askan text-2xl sm:text-4xl text-white tracking-wide">Certifications</h2>
+          <h2 class="font-askan text-2xl sm:text-3xl lg:text-4xl text-white tracking-wide">Certifications</h2>
         </div>
-        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="glass-card rounded-3xl p-5 sm:p-8 space-y-4">
           <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
             <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-white">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
@@ -620,51 +655,51 @@
 
     <!-- CONTACT SECTION -->
     <section id="contact" class="scroll-mt-24">
-      <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
         <div class="relative z-10 max-w-3xl">
           <span class="text-xs font-inter text-white/50 uppercase tracking-widest">Get In Touch</span>
-          <h2 class="font-askan text-3xl sm:text-5xl text-white tracking-wide mt-2 mb-4">Let's connect and build something together.</h2>
-          <p class="text-white/70 text-sm sm:text-base font-inter font-light mb-8 max-w-xl">
+          <h2 class="font-askan text-2xl sm:text-4xl lg:text-5xl text-white tracking-wide mt-2 mb-4 leading-tight">Let's connect and build something together.</h2>
+          <p class="text-white/70 text-sm sm:text-base font-inter font-light mb-6 sm:mb-8 max-w-xl">
             I'm always open to discussing new opportunities, full-stack projects, AI/ML research collaborations, or technical roles.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            <a href="mailto:nimishagupta1402@gmail.com" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-4">
-              <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <a href="mailto:nimishagupta1402@gmail.com" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <svg class="w-5 h-5 text-white/80 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div class="min-w-0 flex-1">
                 <div class="text-[11px] text-white/40 font-inter uppercase">Email</div>
-                <div class="text-sm font-medium text-white">nimishagupta1402@gmail.com</div>
+                <div class="text-sm font-medium text-white break-all sm:break-words">nimishagupta1402@gmail.com</div>
               </div>
             </a>
 
-            <a href="tel:+919755456595" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-4">
-              <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              <div>
+            <a href="tel:+919755456595" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <svg class="w-5 h-5 text-white/80 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <div class="min-w-0 flex-1">
                 <div class="text-[11px] text-white/40 font-inter uppercase">Phone</div>
-                <div class="text-sm font-medium text-white">+91-9755456595</div>
+                <div class="text-sm font-medium text-white break-words">+91-9755456595</div>
               </div>
             </a>
 
-            <a href="https://linkedin.com/in/nimishaguptaa" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-4">
-              <svg class="w-5 h-5 text-white/80" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>
-              <div>
+            <a href="https://linkedin.com/in/nimishaguptaa" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <svg class="w-5 h-5 text-white/80 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>
+              <div class="min-w-0 flex-1">
                 <div class="text-[11px] text-white/40 font-inter uppercase">LinkedIn</div>
-                <div class="text-sm font-medium text-white">linkedin.com/in/nimishaguptaa</div>
+                <div class="text-sm font-medium text-white break-all sm:break-words">linkedin.com/in/nimishaguptaa</div>
               </div>
             </a>
 
-            <a href="https://github.com/nimisha-14" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-4">
-              <svg class="w-5 h-5 text-white/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-              <div>
+            <a href="https://github.com/nimisha-14" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition-colors flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <svg class="w-5 h-5 text-white/80 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+              <div class="min-w-0 flex-1">
                 <div class="text-[11px] text-white/40 font-inter uppercase">GitHub</div>
-                <div class="text-sm font-medium text-white">github.com/nimisha-14</div>
+                <div class="text-sm font-medium text-white break-all sm:break-words">github.com/nimisha-14</div>
               </div>
             </a>
           </div>
 
-          <div class="flex flex-wrap gap-4">
-            <a href="mailto:nimishagupta1402@gmail.com" class="bg-white text-gray-900 font-inter font-medium text-sm px-7 py-3.5 rounded-full btn-white">Send Email</a>
-            <a href="resume.pdf" download class="glass-pill bg-black/40 text-white font-inter font-medium text-sm px-7 py-3.5 rounded-full border border-white/10">Download PDF Resume</a>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+            <a href="mailto:nimishagupta1402@gmail.com" class="bg-white text-gray-900 font-inter font-medium text-sm px-7 py-3.5 rounded-full btn-white text-center inline-flex items-center justify-center min-h-[44px]">Send Email</a>
+            <a href="resume.pdf" download class="glass-pill bg-black/40 text-white font-inter font-medium text-sm px-7 py-3.5 rounded-full border border-white/15 text-center inline-flex items-center justify-center min-h-[44px]">Download PDF Resume</a>
           </div>
         </div>
       </div>
@@ -673,42 +708,54 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-20 border-t border-white/10 py-8 text-center text-xs text-white/40 font-inter">
+  <footer class="relative z-20 border-t border-white/10 px-4 py-6 sm:py-8 text-center text-xs text-white/40 font-inter">
     <p>&copy; 2026 Nimisha Gupta. Designed &amp; Developed with modern web standards.</p>
   </footer>
   <script>
+    const siteNav = document.getElementById('site-nav');
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     const iconMenu = document.getElementById('icon-menu');
     const iconX = document.getElementById('icon-x');
     let menuOpen = false;
-    menuToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      menuOpen = !menuOpen;
-      menuToggle.setAttribute('aria-expanded', menuOpen);
-      if (menuOpen) {
-        mobileMenu.classList.remove('menu-hidden');
-        mobileMenu.classList.add('menu-open');
-        iconMenu.classList.add('hidden');
-        iconX.classList.remove('hidden');
-      } else {
-        mobileMenu.classList.remove('menu-open');
-        mobileMenu.classList.add('menu-hidden');
-        iconMenu.classList.remove('hidden');
-        iconX.classList.add('hidden');
-      }
-    });
-    document.addEventListener('click', (e) => {
-      if (menuOpen && !document.querySelector('nav > div').contains(e.target)) {
-        menuOpen = false;
-        menuToggle.setAttribute('aria-expanded', false);
-        mobileMenu.classList.remove('menu-open');
-        mobileMenu.classList.add('menu-hidden');
-        iconMenu.classList.remove('hidden');
-        iconX.classList.add('hidden');
-      }
-    });
-    // Portfolio CTAs — no form logic needed
+
+    function setMenuState(open) {
+      if (!menuToggle || !mobileMenu || !iconMenu || !iconX) return;
+      menuOpen = open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('menu-open', open);
+      mobileMenu.classList.toggle('menu-hidden', !open);
+      iconMenu.classList.toggle('hidden', open);
+      iconX.classList.toggle('hidden', !open);
+    }
+
+    function updateNavOnScroll() {
+      if (!siteNav) return;
+      siteNav.classList.toggle('glass-nav-fixed', window.scrollY > 24);
+    }
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuState(!menuOpen);
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (menuOpen && siteNav && !siteNav.contains(e.target)) {
+          setMenuState(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) {
+          setMenuState(false);
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+    updateNavOnScroll();
   </script>
 </body>
 </html>
